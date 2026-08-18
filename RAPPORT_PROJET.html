@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport de Projet — EduSmart Université</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root{
+    --primary:#2563EB;
+    --primary-dark:#1D4ED8;
+    --navy:#1A2B4A;
+    --navy-2:#0F1E35;
+    --yellow:#F59E0B;
+    --bg:#FEFDF4;
+    --surface:#FFFFFF;
+    --border:#E5E1CE;
+    --text:#1E293B;
+    --text-sub:#6B7280;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Segoe UI",Arial,sans-serif; line-height:1.55;
+  }
+  .cover{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff; padding:90px 60px; text-align:center;
+  }
+  .cover .badge{
+    display:inline-block; width:96px; height:96px; border-radius:50%;
+    background:rgba(255,255,255,0.08); border:2px solid var(--primary);
+    line-height:96px; font-size:42px; margin-bottom:24px;
+  }
+  .cover h1{font-size:34px; margin:0 0 6px;}
+  .cover h2{font-size:16px; font-weight:400; color:#CBD5E1; margin:0 0 40px;}
+  .cover table{margin:0 auto; border-collapse:collapse; font-size:14px;}
+  .cover td{padding:6px 18px; text-align:left; border-bottom:1px solid rgba(255,255,255,0.12);}
+  .cover td.k{color:#94A3B8;}
+  .wrap{max-width:980px; margin:0 auto; padding:50px 40px 100px;}
+  h1.section{
+    font-size:24px; color:var(--navy); border-bottom:3px solid var(--primary);
+    padding-bottom:10px; margin-top:64px;
+  }
+  h3{color:var(--navy); font-size:17px; margin-top:34px;}
+  p{color:var(--text); font-size:14.5px;}
+  .toc{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 34px; margin-top:30px;}
+  .toc ol{margin:0; padding-left:20px;}
+  .toc li{margin:6px 0; font-size:15px;}
+  .toc a{color:var(--primary-dark); text-decoration:none; font-weight:600;}
+  table.spec{width:100%; border-collapse:collapse; margin:16px 0; font-size:13.5px; background:var(--surface);}
+  table.spec th, table.spec td{border:1px solid var(--border); padding:8px 12px; text-align:left;}
+  table.spec th{background:var(--navy); color:#fff;}
+  table.spec tr:nth-child(even){background:#FFFEF0;}
+  .diagram-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:24px; margin:20px 0; overflow-x:auto;
+  }
+  .caption{font-size:13px; color:var(--text-sub); font-style:italic; margin-top:10px;}
+  code{background:#F1F5F9; padding:1px 5px; border-radius:4px; font-size:13px;}
+  pre.tree{background:var(--navy-2); color:#E2E8F0; padding:18px 22px; border-radius:8px; font-size:12.5px; overflow-x:auto;}
+  .note{background:#EFF6FF; border-left:4px solid var(--primary); padding:12px 18px; border-radius:0 8px 8px 0; font-size:13.5px; margin:14px 0;}
+  footer{text-align:center; color:var(--text-sub); font-size:12px; padding:30px; border-top:1px solid var(--border); margin-top:60px;}
+  @media print{
+    .cover{ padding:60px 40px; }
+    h1.section{ page-break-before:always; margin-top:0; }
+    .diagram-card{ page-break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="badge">🎓</div>
+  <h1>Rapport de Projet — EduSmart Université</h1>
+  <h2>Système de Gestion Universitaire Intelligent</h2>
+  <table>
+    <tr><td class="k">Version</td><td>3.0.0</td></tr>
+    <tr><td class="k">Éditeur</td><td>Darcy Massengo.inc</td></tr>
+    <tr><td class="k">Type</td><td>Application de bureau (Windows, hors-ligne)</td></tr>
+    <tr><td class="k">Date du rapport</td><td>02 juillet 2026</td></tr>
+  </table>
+</div>
+
+<div class="wrap">
+
+  <div class="toc">
+    <strong>Sommaire</strong>
+    <ol>
+      <li><a href="#s1">Présentation du projet</a></li>
+      <li><a href="#s2">Architecture générale</a></li>
+      <li><a href="#s3">Diagramme de classes</a></li>
+      <li><a href="#s4">Diagrammes de séquence</a></li>
+      <li><a href="#s5">Diagramme d'activité</a></li>
+      <li><a href="#s6">Diagramme d'état-transition</a></li>
+      <li><a href="#s7">Diagramme de déploiement</a></li>
+      <li><a href="#s8">Conclusion et perspectives</a></li>
+    </ol>
+  </div>
+
+  <h1 class="section" id="s1">1. Présentation du projet</h1>
+  <p><strong>EduSmart Université</strong> est une application de bureau destinée à la gestion
+  académique d'un établissement universitaire (licence/master). Elle centralise la gestion
+  des étudiants, enseignants, promotions, unités d'enseignement, notes, absences et
+  bulletins, et intègre un <strong>module d'intelligence artificielle</strong> qui évalue en
+  continu le risque d'échec scolaire de chaque étudiant à partir de ses résultats et de son
+  assiduité.</p>
+
+  <h3>1.1 Objectifs</h3>
+  <ul>
+    <li>Digitaliser la gestion administrative et pédagogique d'un établissement.</li>
+    <li>Automatiser la génération des relevés de notes (bulletins PDF).</li>
+    <li>Détecter précocement les étudiants en difficulté grâce à un scoring IA multi-critères.</li>
+    <li>Fournir une interface unique adaptée à quatre profils : Administrateur, Secrétariat
+      académique, Enseignant, Étudiant.</li>
+  </ul>
+
+  <h3>1.2 Périmètre fonctionnel</h3>
+  <table class="spec">
+    <tr><th>Module</th><th>Description</th></tr>
+    <tr><td>Authentification</td><td>Connexion par email / mot de passe, contrôle d'accès par rôle</td></tr>
+    <tr><td>Étudiants</td><td>Fiche étudiant, matricule auto-généré, photo</td></tr>
+    <tr><td>Promotions (Classes)</td><td>Regroupement des étudiants par niveau et année académique</td></tr>
+    <tr><td>Enseignants</td><td>Fiche enseignant, spécialité</td></tr>
+    <tr><td>Unités d'enseignement</td><td>Rattachées à une classe et un enseignant, coefficient</td></tr>
+    <tr><td>Inscriptions</td><td>Rattachement étudiant ↔ classe pour une année donnée</td></tr>
+    <tr><td>Notes</td><td>Saisie des notes par évaluation et par période</td></tr>
+    <tr><td>Absences</td><td>Enregistrement, justification, cumul d'heures</td></tr>
+    <tr><td>Bulletins</td><td>Génération PDF avec moyenne, appréciation et analyse IA</td></tr>
+    <tr><td>Intelligence artificielle</td><td>Score de risque, recommandations, prédiction de moyenne finale</td></tr>
+  </table>
+
+  <h3>1.3 Environnement technique</h3>
+  <table class="spec">
+    <tr><th>Composant</th><th>Technologie</th></tr>
+    <tr><td>Langage</td><td>Python 3.13</td></tr>
+    <tr><td>Interface graphique</td><td>CustomTkinter (Tkinter)</td></tr>
+    <tr><td>Base de données</td><td>SQLite 3 (fichier local, sans serveur)</td></tr>
+    <tr><td>Génération PDF</td><td>ReportLab</td></tr>
+    <tr><td>Calcul du score IA</td><td>NumPy</td></tr>
+    <tr><td>Packaging</td><td>PyInstaller (exécutable autonome)</td></tr>
+    <tr><td>Installateur</td><td>Inno Setup 6</td></tr>
+  </table>
+
+  <h1 class="section" id="s2">2. Architecture générale</h1>
+  <p>L'application suit une <strong>architecture en couches</strong> (présentation / métier /
+  données), sans serveur ni base de données distante — toutes les données résident sur le
+  poste de l'utilisateur.</p>
+  <pre class="tree">EduSmart_v3/
+├── main.py                     Point d'entrée (initialise la BD, lance la fenêtre principale)
+├── config.py                   Constantes globales (design, navigation, chemins de données)
+├── database/db.py              Connexion SQLite + schéma des tables
+├── models/models.py            Couche données : fonctions CRUD pour toutes les entités
+├── ai_module/ai_engine.py      Moteur d'intelligence artificielle (scoring de risque)
+├── utils/bulletin_generator.py Génération des bulletins PDF (ReportLab)
+└── views/                      Couche présentation (CustomTkinter), une vue par module</pre>
+  <p><strong>Couche présentation</strong> (<code>views/</code>) — fenêtres et composants
+  graphiques ; ne contient aucune logique métier, délègue systématiquement à
+  <code>models/</code> et <code>ai_module/</code>.<br>
+  <strong>Couche métier</strong> (<code>models/</code>, <code>ai_module/</code>,
+  <code>utils/</code>) — règles de gestion, calculs de moyennes, scoring IA, mise en forme
+  des bulletins.<br>
+  <strong>Couche données</strong> (<code>database/db.py</code>) — accès SQLite, schéma
+  relationnel, hachage des mots de passe (SHA-256).</p>
+  <div class="note">Depuis la correction du bug d'installation (accès en lecture seule sous
+  <code>Program Files</code>), la base <code>edusmart.db</code> et les bulletins PDF générés
+  sont stockés dans un dossier utilisateur inscriptible :
+  <code>%LOCALAPPDATA%\EduSmart Université\</code> — voir §7.</div>
+
+  <h1 class="section" id="s3">3. Diagramme de classes</h1>
+  <p>Modèle de domaine (entités persistées, tirées du schéma SQLite) et services applicatifs
+  qui les manipulent. Le code étant procédural (<code>models.py</code>), les services sont
+  représentés comme des façades logiques regroupant les fonctions par domaine.</p>
+  <div class="diagram-card">
+    <div class="mermaid">
+classDiagram
+    class Utilisateur {
+        +int id
+        +string nom
+        +string prenom
+        +string email
+        +string mot_de_passe
+        +string role
+        +bool actif
+        +datetime date_creation
+    }
+    class Etudiant {
+        +int id
+        +int user_id
+        +string matricule
+        +string nom
+        +string prenom
+        +date date_naissance
+        +string lieu_naissance
+        +string sexe
+        +string email
+        +string telephone
+        +string adresse
+        +string photo
+        +datetime date_inscription
+    }
+    class Enseignant {
+        +int id
+        +int user_id
+        +string nom
+        +string prenom
+        +string email
+        +string telephone
+        +string specialite
+        +date date_embauche
+    }
+    class Classe {
+        +int id
+        +string nom
+        +string niveau
+        +string annee_scolaire
+        +string description
+    }
+    class Matiere {
+        +int id
+        +string nom
+        +string code
+        +float coefficient
+        +string description
+    }
+    class Inscription {
+        +int id
+        +string annee_scolaire
+        +datetime date_inscription
+        +string statut
+    }
+    class Note {
+        +int id
+        +float valeur
+        +string type_evaluation
+        +string periode
+        +string commentaire
+        +datetime date_saisie
+    }
+    class Absence {
+        +int id
+        +date date_absence
+        +string heure_debut
+        +string heure_fin
+        +float nb_heures
+        +bool justifiee
+        +string motif
+    }
+    class Bulletin {
+        +int id
+        +string periode
+        +string annee_scolaire
+        +float moyenne_generale
+        +int rang
+        +string appreciation
+        +string commentaire_ia
+        +datetime date_generation
+    }
+    class GestionnaireBD {
+        <<service>>
+        +get_connection() Connection
+        +init_database() void
+        +hash_password(pwd) string
+    }
+    class ServiceUtilisateurs {
+        <<service>>
+        +authenticate(email, pwd) Utilisateur
+        +create_user(...) void
+        +update_user(...) void
+        +delete_user(id) void
+    }
+    class ServiceScolarite {
+        <<service>>
+        +create_etudiant(...) void
+        +inscrire_etudiant(eid, cid, annee) void
+        +saisir_note(...) void
+        +enregistrer_absence(...) void
+        +calculer_moyenne_etudiant(eid, periode) float
+    }
+    class MoteurIA {
+        <<service>>
+        +analyser_etudiant(eid, moyenne, absences, notes) dict
+        +analyser_classe(donnees) dict
+        +predire_moyenne_finale(notes, periode) float
+        +identifier_matieres_faibles(notes, seuil) list
+    }
+    class GenerateurBulletin {
+        <<service>>
+        +generer_bulletin(eid, cid, periode, annee) tuple
+    }
+    Utilisateur "1" --> "0..1" Etudiant : compte de
+    Utilisateur "1" --> "0..1" Enseignant : compte de
+    Etudiant "1" --> "*" Inscription
+    Classe "1" --> "*" Inscription
+    Classe "1" --> "*" Matiere
+    Enseignant "1" --> "*" Matiere : enseigne
+    Etudiant "1" --> "*" Note
+    Matiere "1" --> "*" Note
+    Enseignant "0..1" --> "*" Note : saisit
+    Etudiant "1" --> "*" Absence
+    Matiere "0..1" --> "*" Absence
+    Etudiant "1" --> "*" Bulletin
+    Classe "1" --> "*" Bulletin
+    ServiceUtilisateurs ..> Utilisateur : gère
+    ServiceUtilisateurs ..> GestionnaireBD : utilise
+    ServiceScolarite ..> Etudiant : gère
+    ServiceScolarite ..> Inscription : gère
+    ServiceScolarite ..> Note : gère
+    ServiceScolarite ..> Absence : gère
+    ServiceScolarite ..> GestionnaireBD : utilise
+    GenerateurBulletin ..> ServiceScolarite : lit les données
+    GenerateurBulletin ..> MoteurIA : demande l'analyse
+    GenerateurBulletin ..> Bulletin : produit
+    </div>
+    <div class="caption">Fig. 1 — Diagramme de classes (modèle de domaine + services applicatifs)</div>
+  </div>
+
+  <h1 class="section" id="s4">4. Diagrammes de séquence</h1>
+  <h3>4.1 Authentification</h3>
+  <div class="diagram-card">
+    <div class="mermaid">
+sequenceDiagram
+    actor U as Utilisateur
+    participant LP as LoginPage (view)
+    participant M as models.authenticate()
+    participant DB as SQLite (edusmart.db)
+    participant HW as HomeView / MainWindow
+
+    U->>LP: Saisit email + mot de passe
+    U->>LP: Clique "Se connecter"
+    LP->>LP: Valide les champs (non vides)
+    LP->>M: authenticate(email, mot_de_passe)
+    M->>M: hash_password(mot_de_passe)
+    M->>DB: SELECT * FROM utilisateurs WHERE email=? AND mot_de_passe=? AND actif=1
+    DB-->>M: ligne utilisateur ou aucune ligne
+    M-->>LP: dict utilisateur ou None
+    alt Identifiants valides
+        LP->>HW: on_success(utilisateur)
+        HW->>HW: Construit la sidebar selon le rôle
+        HW-->>U: Affiche le tableau de bord
+    else Identifiants invalides
+        LP-->>U: Affiche un message d'erreur
+    end
+    </div>
+    <div class="caption">Fig. 2 — Séquence : Authentification</div>
+  </div>
+
+  <h3>4.2 Génération d'un bulletin PDF</h3>
+  <div class="diagram-card">
+    <div class="mermaid">
+sequenceDiagram
+    actor U as Utilisateur (admin/scolarité)
+    participant BV as BulletinsView
+    participant BG as bulletin_generator.generer_bulletin()
+    participant MD as models (données scolaires)
+    participant AI as ai_engine.analyser_etudiant()
+    participant PDF as ReportLab
+    participant FS as Système de fichiers (LOCALAPPDATA)
+
+    U->>BV: Sélectionne classe + période, clique "Générer"
+    loop Pour chaque étudiant de la classe
+        BV->>BG: generer_bulletin(etudiant_id, classe_id, periode, annee)
+        BG->>MD: get_etudiant / get_notes_etudiant / get_absences_etudiant
+        MD-->>BG: notes, absences, infos étudiant
+        BG->>MD: calculer_moyenne_etudiant(etudiant_id, periode)
+        MD-->>BG: moyenne_generale
+        BG->>AI: analyser_etudiant(id, moyenne, absences, nb_notes)
+        AI-->>BG: niveau_risque, score, recommandations
+        BG->>PDF: construit le document
+        PDF->>FS: écrit bulletin_matricule_periode.pdf
+        BG-->>BV: True, chemin_pdf
+    end
+    BV-->>U: Affiche le résumé + ouvre le dossier bulletins
+    </div>
+    <div class="caption">Fig. 3 — Séquence : Génération d'un bulletin PDF</div>
+  </div>
+
+  <h1 class="section" id="s5">5. Diagramme d'activité</h1>
+  <p>Processus « Génération des bulletins d'une classe », vu comme un enchaînement d'activités
+  et de décisions.</p>
+  <div class="diagram-card">
+    <div class="mermaid">
+flowchart TD
+    Start([Début]) --> Select[Sélectionner classe, période, année scolaire]
+    Select --> List[Charger la liste des étudiants inscrits]
+    List --> Loop{Étudiant suivant ?}
+    Loop -- oui --> HasNotes{Notes saisies pour la période ?}
+    HasNotes -- non --> Skip[Ignorer / signaler aucune note]
+    Skip --> Loop
+    HasNotes -- oui --> Calc[Calculer la moyenne générale]
+    Calc --> Absences[Cumuler les absences justifiées / injustifiées]
+    Absences --> IA[Calculer le score de risque IA et les recommandations]
+    IA --> Build[Construire le document PDF]
+    Build --> Write{Écriture du fichier réussie ?}
+    Write -- non --> LogErr[Enregistrer l'échec pour cet étudiant]
+    LogErr --> Loop
+    Write -- oui --> Count[Incrémenter le compteur de succès]
+    Count --> Loop
+    Loop -- non, tous traités --> Summary[Afficher le résumé N bulletins générés]
+    Summary --> Open[Ouvrir le dossier des bulletins]
+    Open --> End([Fin])
+    </div>
+    <div class="caption">Fig. 4 — Diagramme d'activité : génération des bulletins d'une classe</div>
+  </div>
+
+  <h1 class="section" id="s6">6. Diagramme d'état-transition</h1>
+  <p>L'entité la plus dynamique du système est le <strong>profil de risque IA d'un
+  étudiant</strong>, recalculé à chaque nouvel événement scolaire (note, absence, ouverture
+  du module d'analyse). Le score (0 à 1), comparé aux seuils définis dans
+  <code>ai_engine.py</code>, détermine l'état courant.</p>
+  <div class="diagram-card">
+    <div class="mermaid">
+stateDiagram-v2
+    [*] --> Excellent : Première évaluation IA (score inférieur à 0.25)
+    Excellent --> Bon : Score entre 0.25 et 0.45
+    Bon --> Excellent : Score inférieur à 0.25
+    Bon --> ASurveiller : Score entre 0.45 et 0.65
+    ASurveiller --> Bon : Score inférieur à 0.45
+    ASurveiller --> EnDanger : Score supérieur ou égal à 0.65
+    EnDanger --> ASurveiller : Score inférieur à 0.65
+    EnDanger --> EnDanger : Nouvelle dégradation (alerte convocation)
+
+    state Excellent {
+        [*] --> ExcellentActif
+        ExcellentActif : Recommandations - consolidation, concours
+    }
+    state Bon {
+        [*] --> BonActif
+        BonActif : Recommandations - révisions ciblées
+    }
+    state ASurveiller {
+        [*] --> SurveillerActif
+        SurveillerActif : Recommandations - accompagnement personnalisé
+    }
+    state EnDanger {
+        [*] --> DangerActif
+        DangerActif : Recommandations - tutorat, entretien parents/étudiant
+    }
+    </div>
+    <div class="caption">Fig. 5 — États du profil de risque IA d'un étudiant</div>
+  </div>
+  <p>Événements déclencheurs de recalcul : saisie/suppression d'une note, enregistrement ou
+  justification d'une absence, génération d'un bulletin, ou consultation du module IA. Le
+  score n'est pas stocké de façon permanente : il est <strong>recalculé à la demande</strong>
+  à partir des données courantes.</p>
+
+  <h1 class="section" id="s7">7. Diagramme de déploiement</h1>
+  <p>EduSmart Université est une <strong>application de bureau autonome</strong> : aucun
+  serveur applicatif ni base de données distante. La chaîne va du poste de développement
+  (compilation) au poste de l'utilisateur final (exécution).</p>
+  <div class="diagram-card">
+    <div class="mermaid">
+flowchart TB
+    subgraph DEV["Noeud : Poste de developpement / build"]
+        direction TB
+        SRC["Code source Python (views, models, ai_module, database)"]
+        PYI["PyInstaller (edusmart.spec)"]
+        ISS["Inno Setup 6 (setup_edusmart.iss)"]
+        SRC --> PYI --> ISS --> SETUP["EduSmart_Setup_v3.0.exe"]
+    end
+    subgraph CLIENT["Noeud : Poste utilisateur (Windows 10/11 64-bit)"]
+        direction TB
+        subgraph PF["Program Files EduSmart Universite - lecture seule"]
+            EXE["EduSmart.exe (bootloader PyInstaller)"]
+            LIBS["_internal - CustomTkinter, ReportLab, NumPy, Tcl/Tk, SQLite3"]
+        end
+        subgraph LAD["LOCALAPPDATA EduSmart Universite - ecriture utilisateur"]
+            DBFILE[("edusmart.db (SQLite, fichier unique)")]
+            BULL["bulletins/ - PDF generes"]
+        end
+        EXE --> LIBS
+        EXE -->|"lit / ecrit via sqlite3"| DBFILE
+        EXE -->|"genere (ReportLab)"| BULL
+    end
+    SETUP -->|"installation (privileges admin)"| PF
+    </div>
+    <div class="caption">Fig. 6 — Déploiement : du poste de build au poste utilisateur</div>
+  </div>
+  <ul>
+    <li><strong>Aucun réseau</strong> : l'application fonctionne entièrement hors-ligne, la
+      base SQLite étant un simple fichier local.</li>
+    <li><strong>Séparation code / données</strong> : les binaires résident dans
+      <code>Program Files</code> (lecture seule pour un utilisateur standard) ; les données
+      modifiables résident dans <code>%LOCALAPPDATA%</code>, ce qui évite les erreurs
+      d'écriture (correctif appliqué en juillet 2026 suite à l'erreur
+      <code>attempt to write a readonly database</code>).</li>
+    <li><strong>Poste unique</strong> : chaque installation est indépendante, sans
+      synchronisation multi-poste dans la version actuelle.</li>
+  </ul>
+
+  <h1 class="section" id="s8">8. Conclusion et perspectives</h1>
+  <p>EduSmart Université propose une solution de gestion académique complète et autonome,
+  structurée en couches claires (présentation / métier / données), avec un module
+  d'intelligence artificielle simple mais efficace pour la détection précoce des étudiants à
+  risque. L'architecture 100% locale (SQLite + exécutable autonome) simplifie le déploiement
+  sur un poste isolé mais limite le travail collaboratif multi-utilisateurs simultané.</p>
+  <h3>Pistes d'évolution</h3>
+  <ul>
+    <li><strong>Base de données partagée</strong> : migrer vers un serveur
+      (PostgreSQL/MySQL) accessible en réseau local pour plusieurs postes simultanés.</li>
+    <li><strong>Historisation du score IA</strong> : conserver l'évolution du score de risque
+      dans le temps plutôt que le recalculer à la demande.</li>
+    <li><strong>Authentification renforcée</strong> : faire évoluer le hachage SHA-256 vers
+      un algorithme à salage (bcrypt/argon2).</li>
+    <li><strong>Portail étudiant en ligne</strong> : exposer une API pour consultation à
+      distance des notes et bulletins (rôle <code>etudiant</code> déjà présent).</li>
+  </ul>
+
+  <footer>Rapport généré à partir de l'analyse du code source du projet EduSmart Université v3.0.0 — diagrammes UML au format Mermaid.</footer>
+</div>
+
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: "default", securityLevel: "loose",
+    themeVariables: { primaryColor: "#EFF6FF", primaryBorderColor: "#2563EB", primaryTextColor: "#1E293B", lineColor: "#1A2B4A" } });
+</script>
+</body>
+</html>

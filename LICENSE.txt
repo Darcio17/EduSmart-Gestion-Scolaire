@@ -1,0 +1,145 @@
+================================================================================
+         CONTRAT DE LICENCE UTILISATEUR FINAL (CLUF)
+              EDUSMART UNIVERSITÉ — VERSION 3.0
+================================================================================
+
+IMPORTANT — LISEZ ATTENTIVEMENT CE CONTRAT AVANT D'INSTALLER LE LOGICIEL
+
+Ce Contrat de Licence Utilisateur  (ci-après « le Contrat ») est un accord
+légal entre vous (personne physique ou morale, ci-après « l'Utilisateur ») et
+EduSmart Solutions (ci-après « Darcy massengo.inc ») pour l'utilisation du logiciel
+EduSmart Université, version 3.0 (ci-après « le Logiciel »).
+
+En installant, copiant ou utilisant le Logiciel, vous acceptez d'être lié par
+les termes du présent Contrat. Si vous n'acceptez pas ces termes, n'installez
+pas et n'utilisez pas le Logiciel.
+
+--------------------------------------------------------------------------------
+ARTICLE 1 — OBJET DE LA LICENCE
+--------------------------------------------------------------------------------
+
+L'Éditeur accorde à l'Utilisateur une licence non exclusive, non transférable
+et limitée pour installer et utiliser le Logiciel sur un seul ordinateur ou
+réseau local appartenant à l'établissement scolaire de l'Utilisateur.
+
+Le Logiciel est destiné exclusivement à la gestion académique : gestion des
+étudiants, des notes, des absences, des bulletins scolaires et à l'analyse IA
+des performances académiques.
+
+--------------------------------------------------------------------------------
+ARTICLE 2 — DROITS D'UTILISATION
+--------------------------------------------------------------------------------
+
+L'Utilisateur est autorisé à :
+  • Installer et utiliser le Logiciel sur les postes de l'établissement
+  • Effectuer une copie de sauvegarde du Logiciel
+  • Utiliser le Logiciel à des fins éducatives et administratives internes
+  • Personnaliser les données saisies (étudiants, classes, notes, etc.)
+
+L'Utilisateur n'est PAS autorisé à :
+  • Copier, distribuer ou revendre le Logiciel à des tiers
+  • Modifier, décompiler, désassembler ou effectuer de l'ingénierie inverse
+  • Supprimer ou altérer les mentions de droits d'auteur
+  • Utiliser le Logiciel à des fins commerciales sans autorisation écrite
+  • Louer, prêter ou sous-licencier le Logiciel
+  • Utiliser le Logiciel pour des activités illégales ou frauduleuses
+
+--------------------------------------------------------------------------------
+ARTICLE 3 — PROPRIÉTÉ INTELLECTUELLE
+--------------------------------------------------------------------------------
+
+Le Logiciel, incluant le code source, les algorithmes, la documentation, les
+interfaces graphiques et tout autre composant, est et demeure la propriété
+exclusive de EduSmart Solutions. Le présent Contrat ne vous accorde aucun droit
+de propriété sur le Logiciel.
+
+Toute violation des droits de propriété intellectuelle sera poursuivie
+conformément aux lois en vigueur.
+
+--------------------------------------------------------------------------------
+ARTICLE 4 — DONNÉES PERSONNELLES
+--------------------------------------------------------------------------------
+
+Le Logiciel traite des données personnelles (informations des étudiants, notes,
+absences). L'Utilisateur s'engage à :
+
+  • Traiter ces données conformément à la réglementation applicable
+  • Ne pas divulguer les données personnelles à des tiers non autorisés
+  • Mettre en place des mesures de sécurité appropriées
+  • Informer les personnes concernées de l'utilisation de leurs données
+  • Respecter les droits d'accès, de rectification et de suppression
+
+L'Éditeur n'a pas accès aux données saisies par l'Utilisateur dans le Logiciel.
+Les données sont stockées localement sur le poste de l'Utilisateur.
+
+--------------------------------------------------------------------------------
+ARTICLE 5 — GARANTIES ET LIMITATIONS
+--------------------------------------------------------------------------------
+
+Le Logiciel est fourni « EN L'ÉTAT », sans garantie d'aucune sorte, explicite
+ou implicite. L'Éditeur ne garantit pas que le Logiciel :
+  • Fonctionnera sans interruption ni erreur
+  • Sera exempt de bugs ou de défauts
+  • Répondra à toutes les exigences de l'Utilisateur
+
+EN AUCUN CAS L'ÉDITEUR NE SERA RESPONSABLE DE :
+  • Toute perte de données ou de profits
+  • Tout dommage indirect, accessoire ou consécutif
+  • Tout préjudice résultant de l'utilisation ou de l'impossibilité d'utiliser
+    le Logiciel
+
+La responsabilité totale de l'Éditeur ne dépassera pas le montant payé par
+l'Utilisateur pour le Logiciel.
+
+--------------------------------------------------------------------------------
+ARTICLE 6 — MISES À JOUR ET SUPPORT
+--------------------------------------------------------------------------------
+
+L'Éditeur pourra, à sa discrétion, proposer des mises à jour du Logiciel.
+Ces mises à jour seront soumises aux termes du présent Contrat, sauf indication
+contraire. Le support technique est fourni selon les modalités définies
+séparément par l'Éditeur.
+
+--------------------------------------------------------------------------------
+ARTICLE 7 — RÉSILIATION
+--------------------------------------------------------------------------------
+
+Ce Contrat est effectif jusqu'à sa résiliation. Il prendra fin automatiquement
+si l'Utilisateur ne respecte pas l'un quelconque de ses termes. En cas de
+résiliation, l'Utilisateur devra désinstaller le Logiciel et détruire toutes
+les copies en sa possession.
+
+L'Éditeur se réserve le droit de résilier ce Contrat à tout moment en cas de
+violation de ses termes.
+
+--------------------------------------------------------------------------------
+ARTICLE 8 — DROIT APPLICABLE
+--------------------------------------------------------------------------------
+
+Le présent Contrat est régi et interprété conformément aux lois en vigueur.
+Tout litige relatif à ce Contrat sera soumis à la juridiction compétente du
+siège social de l'Éditeur.
+
+--------------------------------------------------------------------------------
+ARTICLE 9 — INTÉGRALITÉ DE L'ACCORD
+--------------------------------------------------------------------------------
+
+Ce Contrat constitue l'intégralité de l'accord entre l'Utilisateur et l'Éditeur
+concernant le Logiciel et remplace tout accord antérieur relatif à ce sujet.
+
+Si une disposition du présent Contrat est jugée invalide ou inapplicable, les
+autres dispositions resteront en vigueur.
+
+--------------------------------------------------------------------------------
+
+EduSmart Solutions
+Logiciel : EduSmart Université v3.0
+Contact  : support@edusmart-solutions.com
+
+Copyright (c) 2025-2026 EduSmart Solutions — Tous droits réservés.
+fait par Darcy Massengo.inc
+
+================================================================================
+    En cliquant sur « J'accepte », vous confirmez avoir lu, compris et accepté
+    l'intégralité des termes du présent Contrat de Licence.
+================================================================================
